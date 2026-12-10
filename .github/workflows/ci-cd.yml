@@ -171,7 +171,7 @@ jobs:
           # ---- Bump image tags in ALL *deployment*.yaml files to the current commit SHA
           # Matches: image: ghcr.io/OWNER/APP_REPO-<service>:<anything>  -> set tag to $GITHUB_SHA
           shopt -s nullglob
-          Attempt to update image tags in development manifests to current Git commit SHA
+          # Attempt to update image tags in development manifests to current Git commit SHA
           mapfile -d '' files < <(find k8s -type f -name "*deployment*.yaml" -print0)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "::warning:: No deployment YAMLs found under k8s/. Skipping tag bump."
